@@ -1,11 +1,11 @@
 ---
 title: "Do We Still Need an Owner?"
-subtitle: "I was the owner, and I was the bottleneck. Someone still has to be responsible"
+subtitle: "I ended up as the owner, and I was the bottleneck. Someone still has to be responsible"
 description: "When everyone builds with AI coding agents, the code owner turns into the bottleneck. I turned on auto-approve, then had to ask what an owner is for."
 tags: [ai, code-review, ownership, teamwork]
 ---
 
-I was the owner of a repo at work, and I was the bottleneck.
+I ended up as the owner of a repo at work. It was my team's repo, I'd worked in it the longest, and the people I built it with had moved on. I was also the bottleneck.
 
 Anyone at my company can write code now. People who have never worked as engineers open pull requests. The reviews came to me, and my reviews kept holding things up.
 
@@ -78,7 +78,7 @@ There's a trace of this in the Harvard data too. In 83% of code reviews, the rev
 
 That mostly makes sense. You want someone who knows the place. But I also read it as a map of where the work goes. It goes to whoever knows the code, whether or not anyone ever wrote their name down.
 
-That was the pressure I'd been feeling. I'd stopped approving, and I was still the owner. It just wasn't written down anywhere what that meant.
+That's how I ended up as the owner. I'd been in that code the longest, so the work came to me. Turning on auto-approve didn't change that, and that was the pressure I'd been feeling.
 
 ## Who picks the direction?
 
@@ -103,7 +103,7 @@ I'd decide two things. What the building is for, and which walls nobody touches.
 <figcaption>A sketch, not data. Each dot is one of the twenty workers. The blue walls are the ones nobody touches.</figcaption>
 </figure>
 
-The owner I used to be looked at everything. The owner I think we need now decides where this is going, what nobody touches, and what doesn't need to be looked at. And when one of those calls turns out to be wrong, it's the owner's problem.
+The owner I'd turned into looked at everything. The owner I think we need now decides where this is going, what nobody touches, and what doesn't need to be looked at. And when one of those calls turns out to be wrong, it's the owner's problem.
 
 Nothing in that says the owner has to be an engineer. You can ask AI your way through a codebase. It does say there has to be a name, and probably two, because people get tired and people leave.
 
