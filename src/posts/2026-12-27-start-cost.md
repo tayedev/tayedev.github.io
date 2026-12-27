@@ -67,6 +67,4 @@ So the choice that used to happen by default now has to happen on purpose. "Do w
 
 I don't think that's a bad trade. I'd rather argue about what's worth doing than watch good ideas sit in a list because the first step cost too much. But it is a different job from the one we were doing before, and I don't think a faster agent will do it for us.
 
-So here's my question for you. What's sitting in your backlog under "I'd do it if I had time"? And was it ever really about time, or was it about what it cost to start?
-
 — Taye
