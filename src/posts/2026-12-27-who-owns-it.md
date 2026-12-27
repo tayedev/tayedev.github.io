@@ -1,21 +1,21 @@
 ---
-title: "Auto-Approve Still Needs an Owner"
-subtitle: "Letting everyone ship code was easy. Saying whose problem it is wasn't"
-description: "I turned on auto-approve because code review was the bottleneck. AI coding agents changed who writes the code, but someone still has to own it."
+title: "Do We Still Need an Owner?"
+subtitle: "I was the owner, and I was the bottleneck. Someone still has to be responsible"
+description: "When everyone builds with AI coding agents, the code owner turns into the bottleneck. I turned on auto-approve, then had to ask what an owner is for."
 tags: [ai, code-review, ownership, teamwork]
 ---
 
-My reviews kept being the bottleneck.
+I was the owner of a repo at work, and I was the bottleneck.
 
-At my company, anyone can write code now. People who have never worked as engineers open pull requests. Somewhere along the way it got hard to say who was in charge of the repo. The reviews still came to me.
+Anyone at my company can write code now. People who have never worked as engineers open pull requests. The reviews came to me, and my reviews kept holding things up.
 
-I wondered if I was stuck in the past. So I turned on auto-approve. I figured everyone would take responsibility for their own work.
+So I started to wonder if the owner was the part we didn't need anymore. Maybe I was stuck in the past. I turned on auto-approve and figured everyone would take responsibility for their own work.
 
-The pressure didn't go away.
+The pressure didn't go away. More and more of the pull requests came from people who weren't engineers. If one of them broke something, I'd probably be the one dealing with it.
 
-More and more of the pull requests came from people who weren't engineers, and I kept circling back to the same question. If one of these breaks something, whose problem is it?
+So what was I, exactly? I'd stopped being the person who approves everything, and I still felt responsible for all of it. If everyone builds with AI, what is an owner now?
 
-## Review was the bottleneck
+## The owner was the bottleneck
 
 I wanted to know if it was just me, so I went looking.
 
@@ -30,13 +30,9 @@ Two researchers at Harvard [studied engineering data from 655 companies](https:/
 <figcaption>How much each thing changed a year after a company adopted AI coding agents. The dots are estimates, and the lines are 95% ranges I worked out from the paper’s standard errors. They’re wide, so I trust the direction more than the exact numbers. Data: <a href="https://fion.ac/jellyfish.pdf">Chen and Stratton, 2026</a>.</figcaption>
 </figure>
 
-Writing code got faster. Looking at it and deciding whether it's any good didn't speed up nearly as much, so that's where the work piles up.
+Writing code got faster. Deciding whether it's any good didn't speed up nearly as much, so that's where the work piles up. If the owner is the person everyone's waiting for, getting rid of the owner sounds pretty reasonable.
 
-Seen that way, auto-approve wasn't a strange thing to try. I was going after the part that was stuck.
-
-## They drew the line first
-
-Other companies had already done it.
+## Some companies stopped waiting
 
 Vercel [wrote that](https://web.archive.org/web/20260407105633/https://vercel.com/blog/58-percent-of-prs-in-our-largest-monorepo-merge-without-human-review) 58% of the pull requests in its largest repo merge without a human review. During the experiment, 671 low-risk changes skipped review. None of them had to be reverted.
 
@@ -46,45 +42,31 @@ Vercel [wrote that](https://web.archive.org/web/20260407105633/https://vercel.co
 <figcaption>Each line is one in a hundred pull requests in Vercel’s largest repo. Blue means a person approved it before it merged. Data: <a href="https://web.archive.org/web/20260407105633/https://vercel.com/blog/58-percent-of-prs-in-our-largest-monorepo-merge-without-human-review">Vercel, 2026</a>.</figcaption>
 </figure>
 
-Those are the company's own numbers, and only the easy changes got to skip. It was still worth reading, mostly for the order they did things in.
+Those are the company's own numbers, and only the easy changes got to skip. Still, it answered my first question. You don't need an owner to approve every pull request.
 
-Anything that touched areas like authentication, data, security, or infrastructure always went to a person. They also decided, before they started, what would make them call the whole thing off. Intercom, which does something similar, [spelled out one more thing](https://intercom.com/blog/ai-is-approving-our-pull-requests-heres-how-we-made-it-safe): the engineer who ships a change is expected to watch it go live and be ready to roll it back.
+Then I looked at what they'd settled first. Changes to areas like authentication, data, security, and infrastructure always went to a person. They'd also decided, before they started, what would make them call the whole thing off. Intercom, which does something similar, [spelled out one more thing](https://intercom.com/blog/ai-is-approving-our-pull-requests-heres-how-we-made-it-safe): the engineer who ships a change is expected to watch it go live and be ready to roll it back.
 
-So they did more than remove a step. They settled what always gets looked at, and who moves when something goes wrong.
+A lot of the reviewing went away. The deciding didn't. Somebody still had to say what was too risky to skip.
 
-That second one was the question I couldn't answer.
+## Who judges the impact?
 
-## Looking isn't checking
+A review was never only about finding bugs. Somebody was also working out what the change would affect. If nobody reviews it, who does that part?
 
-Should I just put a person back on every pull request?
+AI can do a lot of it. At Vercel, an AI sorted every pull request into low risk or high risk. And in the story that stuck with me, it did better than the person. One rollback during the experiment was tied to an incident. The AI had flagged that change as high risk. A person reviewed it, approved it, and merged it.
 
-The part of Vercel's post that stuck with me was a different story. During the experiment, one rollback was tied to an incident. The AI had flagged that change as high risk. A person reviewed it, approved it, and merged it.
+So I can't argue that we need an owner because people are better at spotting trouble. In that story, the AI was the one that got it right.
 
-I don't think that's a story about a careless person. There's a paper from 1983 called ["Ironies of Automation"](https://gwern.net/doc/sociology/technology/1983-bainbridge.pdf). It says that even a highly motivated person can't keep watching a screen where almost nothing happens for more than about half an hour. Approving pull requests all day, when most of them are fine, seems close to that. After nine good ones, the tenth looks good too.
+But the flag didn't settle anything either. Someone still had to decide whether the risk was worth taking, and someone had to deal with it afterward. I can hand off judging the impact. I don't see how to hand off being responsible for it.
 
-Somebody clicked approve. That doesn't mean somebody owns it.
+## What if everyone's an owner?
 
-## I'm only careful at home
+That was my bet when I turned on auto-approve. For your own pull request, it works. But the space between pull requests doesn't belong to anyone. That's where two changes collide, and where old code sits because nobody has a reason to touch it.
 
-I'm no different, by the way.
+I also know how I behave. I'm very picky about what goes into my own repo. I feel responsible for it in a way I can't fully explain. But when I'm working in a repo I don't know well, I'll write the change with AI and merge it without much thought.
 
-I'm very picky about what goes into my own repo. I feel responsible for it in a way I can't fully explain. But when I'm working in a repo I don't know well, I'll write the change with AI and merge it without much thought.
+Same person both times. So I don't think being careful comes with a job title. It comes from knowing the problem will come back to you.
 
-Same person both times. What changes is whether the problem comes back to me.
-
-So I don't think being careful comes with a job title. In someone else's repo, I'm in the same spot as the people sending pull requests to mine.
-
-The one difference might be knowing what to worry about, and people mostly learn that by living through things falling over. Telling someone who hasn't been through it to "be careful" doesn't help much. I'd rather have the repo point out where the careful parts are.
-
-## Unnamed work finds someone
-
-A product has a PM, someone who decides what gets built and why. So where's the person who does that for the code? Who decides what shape it grows into?
-
-It's easy to say that everyone's an owner. For your own pull request, that's true. But the space between pull requests doesn't belong to anyone. That's where two changes collide, and where old code sits because nobody has a reason to touch it.
-
-AI doesn't settle this for me. Ask it for a direction and it gives me too many, and each one sounds reasonable. Somebody's taste has to pick. Writing down every past decision doesn't settle it either. The record tells me how we got here. It can't tell me where to go next.
-
-In the 1970s, Jo Freeman wrote that [there's no such thing as a group without structure](https://www.crmvet.org/comm/freemant.htm). The only choice you get is whether the structure is out in the open. I think repos work the same way. If you don't name an owner, you still have one. You just can't see who it is, and the work quietly piles up on them.
+And if you don't say who that is, it doesn't turn into everyone. In the 1970s, Jo Freeman wrote that [there's no such thing as a group without structure](https://www.crmvet.org/comm/freemant.htm). The only choice you get is whether the structure is out in the open. I think repos work the same way. If you don't name an owner, you still have one. You just can't see who it is.
 
 There's a trace of this in the Harvard data too. In 83% of code reviews, the reviewer had already worked in that code. If reviews were handed out at random, it would be 17%.
 
@@ -96,11 +78,19 @@ There's a trace of this in the Harvard data too. In 83% of code reviews, the rev
 
 That mostly makes sense. You want someone who knows the place. But I also read it as a map of where the work goes. It goes to whoever knows the code, whether or not anyone ever wrote their name down.
 
-That was the pressure I'd been feeling. I wasn't stuck in the past. I was holding work that nobody had put a name on.
+That was the pressure I'd been feeling. I'd stopped approving, and I was still the owner. It just wasn't written down anywhere what that meant.
 
-## What an owner does
+## Who picks the direction?
 
-Should one person decide everything, then? I did wonder if that's just a dictatorship. There's also a more practical problem: that person becomes the bottleneck, which is exactly the spot I was trying to get out of.
+A product has a PM, someone who decides what gets built and why. So where's the person who does that for the code? Who decides what shape it grows into?
+
+I don't think AI fills that spot. Ask it for a direction and it gives me too many, and each one sounds reasonable. Somebody's taste has to pick.
+
+Writing down every past decision doesn't fill it either. The record tells me how we got here, and that's enough to keep things the way they are. It can't tell me where to go next.
+
+## What an owner is now
+
+Should one person decide everything, then? I did wonder if that's just a dictatorship. It also puts me right back where I started, with everyone waiting for me.
 
 Here's how I picture it. I'm putting up a building, and twenty very skilled workers show up overnight. If I tell them exactly how to do everything, all twenty stand around waiting for me. If I tell them to do whatever they like, every room turns out to be a different building.
 
@@ -113,16 +103,18 @@ I'd decide two things. What the building is for, and which walls nobody touches.
 <figcaption>A sketch, not data. Each dot is one of the twenty workers. The blue walls are the ones nobody touches.</figcaption>
 </figure>
 
-I think that's what owning a repo looks like now. An owner doesn't read every pull request. An owner decides what doesn't need to be looked at, and cleans up when that decision turns out to be wrong. Every part of the code should have that name next to it. Two names are better, because people get tired and people leave.
+The owner I used to be looked at everything. The owner I think we need now decides where this is going, what nobody touches, and what doesn't need to be looked at. And when one of those calls turns out to be wrong, it's the owner's problem.
+
+Nothing in that says the owner has to be an engineer. You can ask AI your way through a codebase. It does say there has to be a name, and probably two, because people get tired and people leave.
 
 ## What I haven't tied up
 
-I don't think auto-approve was a mistake. I think I skipped some steps. Pick the parts that always need a person. Put a name next to each one. Then open up the rest, and if problems start climbing in one area, close it again.
+I [wrote before](https://tayedev.github.io/posts/start-cost/) that everything we start needs someone to own it. I still think so, but I'm less sure who that can be. Can a person who has never worked as an engineer carry the responsibility for how the whole thing is built? I looked for an answer and couldn't find one. I found companies merging without review. I didn't find anything on what happens when the person behind the pull request isn't an engineer.
 
-There's still a lot I don't know. I [wrote before](https://tayedev.github.io/posts/start-cost/) that everything we start needs someone to own it. I don't think that someone has to be an engineer. You can ask AI your way through a codebase. But can a person who has never worked as one carry the responsibility for how the whole thing is built? I'm not sure yet, and I couldn't find an answer. I found companies merging without review. I didn't find anything on what happens when the person behind the pull request isn't an engineer.
+And I don't know what happens when everyone builds only with AI and nobody writes code by hand. Maybe that's a completely new world, and this post is going to age fast. Maybe we just got a lot of very good workers all at once.
 
-I can't settle the bigger question either. Maybe this is a completely new world. Maybe we just got a lot of very good workers all at once. If it's a new world, this post is going to age fast.
+From where I'm standing, it looks more like the workers. And if that's what it is, someone has to be responsible, the same as before.
 
-From where I'm standing, it looks more like the workers. And if that's what it is, someone has to be responsible, the same as before. I can turn off the review. I still have to write down the name.
+So, do we still need an owner? The one everybody waits for, probably not. The one who has to deal with it when it breaks, I can't find a way around.
 
 — Taye
