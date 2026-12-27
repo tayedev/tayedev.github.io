@@ -164,8 +164,9 @@ time { color: var(--muted); font-variant-numeric: tabular-nums; }
 /* A short note on a technical word. */
 dfn { position: relative; font-style: normal; white-space: nowrap; cursor: help; text-decoration: underline dotted var(--muted) 1px; text-underline-offset: 0.22em; }
 dfn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-dfn > span { position: absolute; z-index: 1; top: 100%; left: var(--shift, 0); width: max-content; max-width: min(17rem, calc(100vw - 2.5rem)); padding: 0.5rem 0.75rem; border: 1px solid var(--rule); background: var(--bg); color: var(--text); font-size: 0.875rem; line-height: 1.45; white-space: normal; cursor: auto; visibility: hidden; opacity: 0; transition: opacity 0.15s, visibility 0.15s; }
-dfn:is(:hover, :focus):not(.closed) > span { visibility: visible; opacity: 1; }
+dfn > span { position: absolute; z-index: 1; top: 100%; left: var(--shift, 0); width: max-content; max-width: min(17rem, calc(100vw - 2.5rem)); padding: 0.5rem 0.75rem; border: 1px solid var(--rule); background: var(--bg); color: var(--text); font-size: 0.875rem; line-height: 1.45; white-space: normal; cursor: auto; display: none; transition: opacity 0.15s; }
+dfn:is(:hover, :focus):not(.closed) > span { display: block; }
+@starting-style { dfn:is(:hover, :focus):not(.closed) > span { opacity: 0; } }
 
 .sources { margin-top: 3.5rem; font-size: 0.9375rem; line-height: 1.5; }
 .sources h2 { margin: 0 0 0.75rem; font-size: inherit; }

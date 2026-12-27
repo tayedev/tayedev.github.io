@@ -75,7 +75,10 @@ for (const figure of document.querySelectorAll(".split")) {
 for (const term of document.querySelectorAll("dfn")) {
   const place = () => {
     const edge = 20;
-    const room = document.documentElement.clientWidth - edge - term.lastElementChild.offsetWidth;
+    const note = term.lastElementChild;
+    note.style.display = "block";
+    const room = document.documentElement.clientWidth - edge - note.offsetWidth;
+    note.style.display = "";
     const left = term.getBoundingClientRect().left;
     term.style.setProperty("--shift", `${Math.max(edge, Math.min(left, room)) - left}px`);
   };
