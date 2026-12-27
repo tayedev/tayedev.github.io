@@ -130,6 +130,33 @@ time { color: var(--muted); font-variant-numeric: tabular-nums; }
   .share { transition: stroke-dashoffset 0.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
 }
 
+/* Numbers from other people's research: estimates with their ranges, or shares out of a hundred. */
+.ranges { margin: 2.75rem 0; font-size: 0.9375rem; line-height: 1.5; }
+.range { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr) 3rem; align-items: center; gap: 0 1rem; }
+.range svg { display: block; grid-area: 1 / 2; overflow: visible; }
+.range strong { grid-column: 3; font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
+.range .zero { color: var(--line); }
+:is(.waiting svg, .part) { color: var(--accent); }
+.part { stroke: currentColor; }
+.rest { color: var(--muted); stroke: currentColor; }
+.scale { color: var(--muted); font-size: 0.8125rem; }
+.ranges figcaption { margin-top: 0.75rem; color: var(--muted); }
+@media (max-width: 50rem) {
+  .range { grid-template-columns: minmax(0, 1fr) auto; }
+  .range svg { grid-area: 2 / 1 / auto / -1; }
+  .range strong { grid-column: 2; }
+}
+
+/* The same building and the same workers, run three ways. */
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem 1.25rem; margin: 2.75rem 0; font-size: 0.9375rem; line-height: 1.5; }
+.plans svg { display: block; width: 100%; height: auto; }
+.plans span { display: block; text-align: center; }
+.walls { color: var(--muted); stroke-width: 1.5; }
+.walls * { vector-effect: non-scaling-stroke; }
+.fixed { color: var(--accent); stroke-width: 2.5; }
+.plans figcaption { grid-column: 1 / -1; margin-top: 0.75rem; color: var(--muted); }
+@media (max-width: 50rem) { .plans { gap: 0.5rem; font-size: 0.875rem; } }
+
 .prose pre { overflow-x: auto; padding: 1rem 1.25rem; background: var(--wash); font-size: 0.875rem; line-height: 1.6; }
 .prose code { font-size: 0.9em; }
 .prose pre code { font-size: inherit; }
