@@ -112,6 +112,16 @@ time { color: var(--muted); font-variant-numeric: tabular-nums; }
 :is(.filter, .split) output { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
 :is(.filter, .split) figcaption { margin-top: 0.75rem; color: var(--muted); }
 
+/* One afternoon: focus on top, the code that came out below. */
+.days { margin: 2.75rem 0; font-size: 0.9375rem; line-height: 1.5; }
+.day { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); align-items: end; gap: 0.25rem 1rem; margin-bottom: 1.25rem; }
+.day svg { display: block; width: 100%; height: auto; overflow: visible; }
+.day.focus path { stroke: var(--accent); }
+.days figcaption { color: var(--muted); }
+@media (max-width: 50rem) {
+  .day { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* One amount of focus, shared by every open window. */
 .window { color: var(--muted); }
 .share { stroke: var(--accent); }
