@@ -1,5 +1,6 @@
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
 import markdownIt from "markdown-it";
+import footnotes from "markdown-it-footnote";
 import site from "./src/_data/site.js";
 
 export default function (eleventyConfig) {
@@ -10,6 +11,23 @@ export default function (eleventyConfig) {
     if (id) tokens[i].attrSet("id", id);
     return self.renderToken(tokens, i, options);
   };
+  // Asides are written as [^name] and marked *, †, ‡, so they don't get mixed up with the numbered sources.
+  md.use(footnotes);
+  const mark = (tokens, i) => {
+    const { id } = tokens[i].meta;
+    return ["*", "†", "‡"][id % 3].repeat(Math.floor(id / 3) + 1);
+  };
+  Object.assign(md.renderer.rules, {
+    footnote_ref: (tokens, i) => {
+      const n = tokens[i].meta.id + 1;
+      return `<sup><a href="#note-${n}" id="note-ref-${n}" role="doc-noteref" aria-label="Note ${n}">${mark(tokens, i)}</a></sup>`;
+    },
+    footnote_block_open: () => '<section class="notes" role="doc-endnotes" aria-label="Notes">\n<ul>\n',
+    footnote_block_close: () => "</ul>\n</section>\n",
+    footnote_open: (tokens, i) => `<li id="note-${tokens[i].meta.id + 1}"><span aria-hidden="true">${mark(tokens, i)}</span>`,
+    footnote_anchor: (tokens, i) =>
+      ` <a href="#note-ref-${tokens[i].meta.id + 1}" role="doc-backlink" aria-label="Back to the text">\u21a9\ufe0e</a>`,
+  });
   eleventyConfig.setLibrary("md", md);
   eleventyConfig.addPassthroughCopy("src/assets");
 
@@ -41,6 +59,17 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("opening", (html) =>
     html.split("<h2")[0].split("</p>").slice(0, 6).join("</p>").trim(),
   );
+  // Puts a source's number after each link to it, pointing at the list at the end.
+  eleventyConfig.addFilter("citeSources", (html, sources = []) => {
+    const seen = new Set();
+    return html.replace(/<a href="([^"]+)">.*?<\/a>/g, (link, url) => {
+      const n = sources.findIndex((source) => source.url === url) + 1;
+      if (!n) return link;
+      const id = seen.has(n) ? "" : ` id="cite-${n}"`;
+      seen.add(n);
+      return `${link}<sup><a href="#source-${n}"${id} role="doc-noteref" aria-label="Source ${n}">${n}</a></sup>`;
+    });
+  });
   // Adds a tooltip to the first mention of each glossary word. Links, headings, figures, and code are left alone.
   eleventyConfig.addFilter("explainTerms", (html, glossary) => {
     const left = new Set(glossary);

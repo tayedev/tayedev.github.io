@@ -24,16 +24,16 @@ layout: base.njk
     <h1 class="title">{{ title }}</h1>
     <p class="subtitle">{{ subtitle }}</p>
     <div class="prose">
-{{ content | explainTerms(glossary) | safe }}
+{{ content | explainTerms(glossary) | citeSources(sources) | safe }}
     </div>
     {%- if sources %}
     <section class="sources" aria-labelledby="sources">
       <h2 id="sources">Sources</h2>
-      <ul>
+      <ol>
         {%- for source in sources %}
-        <li><a href="{{ source.url }}">{{ source.title }}</a> <span>{{ source.by }}</span></li>
+        <li id="source-{{ loop.index }}"><a href="{{ source.url }}">{{ source.title }}</a> <span>{{ source.by }} <a href="#cite-{{ loop.index }}" role="doc-backlink" aria-label="Back to the text">&#8617;&#65038;</a></span></li>
         {%- endfor %}
-      </ul>
+      </ol>
     </section>
     {%- endif %}
   </div>

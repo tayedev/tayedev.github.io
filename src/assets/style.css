@@ -168,9 +168,23 @@ dfn > span { position: absolute; z-index: 1; top: 100%; left: var(--shift, 0); w
 dfn:is(:hover, :focus):not(.closed) > span { display: block; }
 @starting-style { dfn:is(:hover, :focus):not(.closed) > span { opacity: 0; } }
 
+/* Marks in the text, and the notes and sources they lead to. */
+sup { font-size: 0.75em; line-height: 0; }
+sup a { position: relative; margin-left: 0.1em; color: var(--accent); text-decoration: none; }
+sup a::after { content: ""; position: absolute; inset: -0.75em -0.5em; }
+[id^="note-ref"] { font-size: 1.25em; }
+[role="doc-backlink"] { color: var(--muted); text-decoration: none; }
+:is(.notes, .sources) li, [id^="note-ref"], [id^="cite-"] { scroll-margin-top: 30vh; }
+:is(.notes, .sources) li:target { background: var(--wash); box-shadow: 0 0 0 0.375rem var(--wash); }
+.notes { margin-top: 3.5rem; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
+.notes ul { display: grid; gap: 0.625rem; margin: 0; padding: 0; list-style: none; }
+.notes li { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); }
+.notes p { margin: 0; }
 .sources { margin-top: 3.5rem; font-size: 0.9375rem; line-height: 1.5; }
+.notes + .sources, .prose:has(.notes) + .sources { margin-top: 2rem; }
 .sources h2 { margin: 0 0 0.75rem; font-size: inherit; }
-.sources ul { display: grid; gap: 0.625rem; margin: 0; padding: 0; list-style: none; }
+.sources ol { display: grid; gap: 0.625rem; margin: 0; padding: 0 0 0 1.25rem; }
+.sources li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
 .sources span { display: block; color: var(--muted); }
 
 .prose pre { overflow-x: auto; padding: 1rem 1.25rem; background: var(--wash); font-size: 0.875rem; line-height: 1.6; }

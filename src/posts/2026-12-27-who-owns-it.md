@@ -79,7 +79,7 @@ I also know how I behave. I'm very picky about what goes into my own repo. I fee
 
 I'm the same person both times. I think what makes me careful is knowing the problem will come back to me.
 
-And if nobody says who it comes back to, it doesn't turn into everyone. In the 1970s, Jo Freeman wrote that [there's no such thing as a group without structure](https://www.crmvet.org/comm/freemant.htm). The only choice you get is whether the structure is out in the open. I think repos work the same way. If you don't name an owner, you still have one. You just can't see who it is.
+And if nobody says who it comes back to, it doesn't turn into everyone. In the 1970s, Jo Freeman wrote that [there's no such thing as a group without structure](https://www.crmvet.org/comm/freemant.htm).[^groups] The only choice you get is whether the structure is out in the open. I think repos work the same way. If you don't name an owner, you still have one. You just can't see who it is.
 
 There's a trace of this in the Harvard data too. In 83% of code reviews, the reviewer had already worked in that code. If reviews were handed out at random, it would be 17%.
 
@@ -135,3 +135,5 @@ Maybe this is a completely new world, and this post is going to age fast. Maybe 
 For now, I still remember why a lot of this code is the way it is. I don't know what happens when nobody does.
 
 — Taye
+
+[^groups]: She was writing about groups in the women's liberation movement, not about software. The comparison is mine.
