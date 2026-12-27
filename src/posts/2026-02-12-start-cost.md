@@ -3,6 +3,7 @@ title: "The Expensive Part Was Starting"
 subtitle: "What an AI coding agent changed about the work I kept putting off"
 description: "How an AI coding agent lowered the cost of starting, and what that leaves a team to decide."
 tags: [ai, productivity, software-engineering, teamwork]
+updated: 2026-12-28
 ---
 
 A while back, a customer got stuck because our product was missing one feature.
@@ -37,7 +38,7 @@ It would be easy to tell this as a story about speed. The code did get written f
 
 When I said "next month," I was picturing a block of clear days. Days to load the problem into my head, set things up, deal with all the side work, and hit the dead ends you always hit. I didn't have those days, so I didn't start.
 
-What I turned out to need was a little time at the end of one day to make a good plan.
+What I turned out to need was a little time at the end of one day to make a good plan, and a few hours after that to get the result ready to ship. It was still real work. It just didn't need a block of clear days before I could begin.
 
 I think this is why a lot of work gets put off. It isn't laziness. Before you get anywhere near the interesting part, you pay a fee: the environment, the small chores around the task, the hours lost to something silly. For a lot of ideas, the fee is bigger than you can justify this week. So the idea goes to the backlog.
 
@@ -53,7 +54,7 @@ AI doesn't change any of that. Those are still good reasons to wait.
 
 What it weakens is one specific reason: "this is too expensive to start." That reason was carrying a lot of my backlog. Now, when I look at something I've been avoiding, I have to ask which kind of waiting it is. Am I waiting because waiting is smart? Or because starting used to cost too much?
 
-The cost didn't go to zero, either. It moved. The planning I did before handing the work over mattered more than anything I did after. It took less effort than a plan I'd write for myself to code from, but I couldn't skip it. When an agent heads off in the wrong direction, you pay for it later, reading and checking a pile of code you didn't want.
+The cost didn't go to zero, either. It moved. The planning I did before handing the work over mattered much more than I expected. It took less effort than a plan I'd write for myself to code from, but I couldn't skip it. When an agent heads off in the wrong direction, you pay for it later, reading and checking a pile of code you didn't want.
 
 ## What this means for a team
 
