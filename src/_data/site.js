@@ -1,6 +1,7 @@
 export default {
   title: "Loose Ends",
   tagline: "Things I’m still figuring out",
+  searchTitle: "Notes on work, teams, and AI",
   description:
     "Notes on work, teams, AI, and things I’m still figuring out.",
   url: "https://tayedev.github.io",

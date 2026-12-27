@@ -1,7 +1,7 @@
 ---
 title: "The Expensive Part Was Starting"
 subtitle: "What an AI coding agent changed about the work I kept putting off"
-description: "What an AI coding agent changed about the work I kept putting off"
+description: "How an AI coding agent lowered the cost of starting, and what that leaves a team to decide."
 tags: [ai, productivity, software-engineering, teamwork]
 ---
 

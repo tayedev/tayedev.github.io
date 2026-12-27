@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="{{ site.lang }}">
 <head>
-  {%- set pageTitle = (title + " | " + site.title) if title else (site.title + " | " + site.tagline) %}
+  {%- set pageTitle = (title + " | " + site.title) if title else (site.title + " | " + site.searchTitle) %}
   {%- set pageDescription = description or subtitle or site.description %}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,6 +9,9 @@
   <title>{{ pageTitle }}</title>
   <meta name="description" content="{{ pageDescription }}">
   <meta name="author" content="{{ site.author }}">
+  {%- if page.url == "/" %}
+  <meta name="google-site-verification" content="oTjeJNdK53cvRgz8VtXQ3l3jB57xFn7cMnBqoawBQic">
+  {%- endif %}
   {%- if page.url != "/404.html" %}
   <link rel="canonical" href="{{ page.url | absolute }}">
   <meta property="og:url" content="{{ page.url | absolute }}">
@@ -20,8 +23,16 @@
   {%- if isPost %}
   <meta name="giscus:backlink" content="{{ page.url | absolute }}">
   <meta property="article:published_time" content="{{ page.date | isoDate }}">
+  <meta property="article:modified_time" content="{{ (updated or page.date) | isoDate }}">
   {%- endif %}
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="{{ "/assets/share.png" | absolute }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Loose Ends: Things I’m still figuring out. A thin line that ends in a loose loop.">
+  <meta name="twitter:card" content="summary_large_image">
+  {%- if isPost or page.url == "/" %}
+  <script type="application/ld+json">{{ page | structuredData(site, title, pageDescription, tags, updated) | safe }}</script>
+  {%- endif %}
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="/feed.xml">
   <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/style.css">

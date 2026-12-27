@@ -33,6 +33,31 @@ export default function (eleventyConfig) {
   );
   eleventyConfig.addFilter("absolute", (path) => new URL(path, site.url).href);
 
+  // Tells search engines who wrote what, and when. Posts can set `updated` after a real edit.
+  eleventyConfig.addFilter("structuredData", (page, site, title, description, tags, updated) => {
+    const link = (path) => new URL(path, site.url).href;
+    const author = { "@type": "Person", name: site.author, url: link("/about/") };
+    const blog = { "@type": "Blog", name: site.title, url: link("/") };
+    const data =
+      page.url === "/"
+        ? { ...blog, description, inLanguage: site.lang, author }
+        : {
+            "@type": "BlogPosting",
+            headline: title,
+            description,
+            url: link(page.url),
+            mainEntityOfPage: link(page.url),
+            datePublished: page.date.toISOString(),
+            dateModified: (updated ?? page.date).toISOString(),
+            keywords: tags,
+            image: link("/assets/share.png"),
+            inLanguage: site.lang,
+            author,
+            isPartOf: blog,
+          };
+    return JSON.stringify({ "@context": "https://schema.org", ...data }).replace(/</g, "\\u003c");
+  });
+
   eleventyConfig.addPlugin(feedPlugin, {
     type: "atom",
     outputPath: "/feed.xml",
