@@ -1,16 +1,46 @@
 ---
 layout: base.njk
 ---
-<article>
-  <header class="post-header">
-    <h1>{{ title }}</h1>
+<article class="row">
+  <div class="side">
+    <a class="back" href="/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M7 3.5 2.5 8 7 12.5M2.5 8h11"/></svg>All posts</a>
+    <p class="meta"><time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time> <span>{{ content | readingTime }} min read</span></p>
+    {%- set sections = content | sections %}
+    {%- if sections.length > 1 %}
+    <nav class="sections" aria-label="In this post">
+      {%- for section in sections %}
+      <a href="#{{ section.id }}">{{ section.text | safe }}</a>
+      {%- endfor %}
+    </nav>
+    {%- endif %}
+  </div>
+  <div>
+    <h1 class="title">{{ title }}</h1>
     <p class="subtitle">{{ subtitle }}</p>
-    <time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time>
-  </header>
-  <div class="prose">
+    <div class="prose">
 {{ content | safe }}
+    </div>
   </div>
 </article>
+<div class="thread">{% include "loose-end.njk" %}</div>
+<div class="row after">
+<aside class="side author" aria-label="About the author">
+  <img src="/assets/taye.webp" width="48" height="48" alt="" loading="lazy">
+  <p><a href="/about/">Taye</a> writes about work, teams, and AI, and whatever is still unresolved.</p>
+</aside>
+<div>
+{%- set older = collections.posts | getPreviousCollectionItem(page) %}
+{%- set newer = collections.posts | getNextCollectionItem(page) %}
+{%- if older or newer %}
+<nav class="nearby" aria-label="More posts">
+  {%- if newer %}
+  <a href="{{ newer.url }}"><span>Next</span> {{ newer.data.title }}</a>
+  {%- endif %}
+  {%- if older %}
+  <a href="{{ older.url }}"><span>Before this</span> {{ older.data.title }}</a>
+  {%- endif %}
+</nav>
+{%- endif %}
 {%- if site.comments.categoryId %}
 <section class="comments" aria-label="Comments">
   <script src="https://giscus.app/client.js"
@@ -30,4 +60,6 @@ layout: base.njk
     async></script>
 </section>
 {%- endif %}
-<p class="back"><a href="/">All posts</a></p>
+</div>
+</div>
+<script src="/assets/post.js" type="module"></script>

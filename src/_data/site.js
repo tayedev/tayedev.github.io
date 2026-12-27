@@ -1,8 +1,8 @@
 export default {
-  title: "Half-Built Things",
-  tagline: "Field notes on working with AI",
+  title: "Loose Ends",
+  tagline: "Things I’m still figuring out",
   description:
-    "Field notes on working with AI, from inside a team that is still figuring it out.",
+    "Notes on work, teams, AI, and things I’m still figuring out.",
   url: "https://tayedev.github.io",
   lang: "en",
   author: "Taye",

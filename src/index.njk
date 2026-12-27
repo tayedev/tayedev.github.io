@@ -1,21 +1,41 @@
 ---
 layout: base.njk
 ---
-<div class="intro">
-  <h1>{{ site.tagline }}</h1>
-  <p>Hey, I’m Taye. I build software, these days at a B2B SaaS startup.
+{%- set posts = collections.posts | reverse %}
+{%- set latest = posts[0] %}
+<section class="row intro">
+  <h1 class="side">{{ site.tagline }}</h1>
+  <p class="lede">Hey, I’m Taye. I used to be a software engineer. Now I’m a builder at a B2B SaaS startup.
   I write about what actually happens when a team tries to ride the AI wave:
   what works, what breaks, and who ends up owning the code.</p>
-</div>
-<section aria-labelledby="posts-heading">
-  <h2 id="posts-heading" class="list-heading">Posts</h2>
+</section>
+<div class="thread">{% include "loose-end.njk" %}</div>
+<article class="row latest">
+  <p class="side"><span>Latest</span> <time datetime="{{ latest.date | isoDate }}">{{ latest.date | longDate }}</time></p>
+  <div>
+    <h2 class="title"><a href="{{ latest.url }}">{{ latest.data.title }}</a></h2>
+    <div class="prose">
+{{ latest.content | opening | safe }}
+    </div>
+    <p class="more"><a href="{{ latest.url }}" aria-label="Keep reading {{ latest.data.title }}">Keep reading</a></p>
+  </div>
+</article>
+{%- if posts.length > 1 %}
+<section class="row earlier">
+  <h2 class="side">Earlier</h2>
   <ul class="post-list">
-    {%- for post in collections.posts | reverse %}
+    {%- for post in posts %}
+    {%- if not loop.first %}
     <li>
-      <a class="post-link" href="{{ post.url }}">{{ post.data.title }}</a>
-      <p>{{ post.data.subtitle }}</p>
-      <time datetime="{{ post.date | isoDate }}">{{ post.date | longDate }}</time>
+      <a href="{{ post.url }}">
+        <span class="post-title">{{ post.data.title }}</span>
+        <time datetime="{{ post.date | isoDate }}">{{ post.date | longDate }}</time>
+        <span class="post-subtitle">{{ post.data.subtitle }}</span>
+      </a>
     </li>
+    {%- endif %}
     {%- endfor %}
   </ul>
 </section>
+{%- endif %}
+<script src="/assets/loose-end.js" type="module"></script>

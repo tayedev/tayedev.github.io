@@ -61,6 +61,37 @@ Here's the part I keep coming back to.
 
 The cost of starting was annoying, but it was also doing a job. It was a filter. If something was expensive to begin, only the things that really mattered got begun. Nobody had to say no to the rest. The price said no for us.
 
+<figure class="filter">
+<svg viewBox="0 0 544 204" role="img" aria-label="Twenty-four ideas of different heights. A line across them marks the cost of starting. Only the few that reach above it get started.">
+<g class="idea" data-worth="34" fill="currentColor" stroke="currentColor"><path d="M8.0 202V132"/><circle cx="8.0" cy="132" r="3"/></g>
+<g class="idea" data-worth="62" fill="currentColor" stroke="currentColor"><path d="M31.0 202V76"/><circle cx="31.0" cy="76" r="3"/></g>
+<g class="idea" data-worth="18" fill="currentColor" stroke="currentColor"><path d="M53.9 202V164"/><circle cx="53.9" cy="164" r="3"/></g>
+<g class="idea started" data-worth="85" fill="currentColor" stroke="currentColor"><path d="M76.9 202V30"/><circle cx="76.9" cy="30" r="3"/></g>
+<g class="idea" data-worth="47" fill="currentColor" stroke="currentColor"><path d="M99.8 202V106"/><circle cx="99.8" cy="106" r="3"/></g>
+<g class="idea" data-worth="29" fill="currentColor" stroke="currentColor"><path d="M122.8 202V142"/><circle cx="122.8" cy="142" r="3"/></g>
+<g class="idea" data-worth="71" fill="currentColor" stroke="currentColor"><path d="M145.7 202V58"/><circle cx="145.7" cy="58" r="3"/></g>
+<g class="idea" data-worth="12" fill="currentColor" stroke="currentColor"><path d="M168.7 202V176"/><circle cx="168.7" cy="176" r="3"/></g>
+<g class="idea" data-worth="55" fill="currentColor" stroke="currentColor"><path d="M191.7 202V90"/><circle cx="191.7" cy="90" r="3"/></g>
+<g class="idea" data-worth="40" fill="currentColor" stroke="currentColor"><path d="M214.6 202V120"/><circle cx="214.6" cy="120" r="3"/></g>
+<g class="idea started" data-worth="91" fill="currentColor" stroke="currentColor"><path d="M237.6 202V18"/><circle cx="237.6" cy="18" r="3"/></g>
+<g class="idea" data-worth="24" fill="currentColor" stroke="currentColor"><path d="M260.5 202V152"/><circle cx="260.5" cy="152" r="3"/></g>
+<g class="idea" data-worth="66" fill="currentColor" stroke="currentColor"><path d="M283.5 202V68"/><circle cx="283.5" cy="68" r="3"/></g>
+<g class="idea" data-worth="37" fill="currentColor" stroke="currentColor"><path d="M306.4 202V126"/><circle cx="306.4" cy="126" r="3"/></g>
+<g class="idea" data-worth="50" fill="currentColor" stroke="currentColor"><path d="M329.4 202V100"/><circle cx="329.4" cy="100" r="3"/></g>
+<g class="idea" data-worth="15" fill="currentColor" stroke="currentColor"><path d="M352.3 202V170"/><circle cx="352.3" cy="170" r="3"/></g>
+<g class="idea started" data-worth="80" fill="currentColor" stroke="currentColor"><path d="M375.3 202V40"/><circle cx="375.3" cy="40" r="3"/></g>
+<g class="idea" data-worth="44" fill="currentColor" stroke="currentColor"><path d="M398.3 202V112"/><circle cx="398.3" cy="112" r="3"/></g>
+<g class="idea" data-worth="31" fill="currentColor" stroke="currentColor"><path d="M421.2 202V138"/><circle cx="421.2" cy="138" r="3"/></g>
+<g class="idea" data-worth="58" fill="currentColor" stroke="currentColor"><path d="M444.2 202V84"/><circle cx="444.2" cy="84" r="3"/></g>
+<g class="idea" data-worth="21" fill="currentColor" stroke="currentColor"><path d="M467.1 202V158"/><circle cx="467.1" cy="158" r="3"/></g>
+<g class="idea" data-worth="69" fill="currentColor" stroke="currentColor"><path d="M490.1 202V62"/><circle cx="490.1" cy="62" r="3"/></g>
+<g class="idea" data-worth="42" fill="currentColor" stroke="currentColor"><path d="M513.0 202V116"/><circle cx="513.0" cy="116" r="3"/></g>
+<g class="idea" data-worth="27" fill="currentColor" stroke="currentColor"><path d="M536.0 202V146"/><circle cx="536.0" cy="146" r="3"/></g>
+<path class="cost" d="M0 0H544" transform="translate(0 44)" stroke="#224fc5"/>
+</svg>
+<figcaption>Each line is an idea. Only the ones that reach past the cost of starting get started. A sketch, not data.</figcaption>
+</figure>
+
 When starting gets cheap, that filter gets weaker. More things can be started, by more people, on any given afternoon. That sounds great, and a lot of it is. But every one of those things still needs someone to review it, own it, and live with it after it ships.
 
 So the choice that used to happen by default now has to happen on purpose. "Do we have time for this?" was a convenient question, because the answer was almost always no. "Should this exist?" is harder, and a team has to actually talk about it.
