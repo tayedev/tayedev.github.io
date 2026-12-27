@@ -46,3 +46,27 @@ for (const figure of document.querySelectorAll(".filter")) {
   figure.querySelector("svg").after(label);
   update();
 }
+
+// A figure where a fixed amount of focus is shared by the open windows.
+for (const figure of document.querySelectorAll(".split")) {
+  const windows = [...figure.querySelectorAll(".window")];
+
+  const label = document.createElement("label");
+  label.innerHTML =
+    `<span>Open windows</span><input type="range" min="1" max="${windows.length}" value="3"><output></output>`;
+  const [input, output] = [label.querySelector("input"), label.querySelector("output")];
+
+  const update = () => {
+    const open = Number(input.value);
+    windows.forEach((item, i) => {
+      item.setAttribute("opacity", i < open ? 1 : 0.25);
+      item.querySelector(".share").setAttribute("stroke-dashoffset", i < open ? 1 - 1 / open : 1);
+    });
+    output.textContent = open === 1 ? "all my focus" : `1/${open} of it each`;
+    input.setAttribute("aria-valuetext", `${open} open, ${output.textContent}`);
+  };
+
+  input.addEventListener("input", update);
+  figure.querySelector("svg").after(label);
+  update();
+}

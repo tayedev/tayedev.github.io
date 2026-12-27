@@ -101,16 +101,24 @@ time { color: var(--muted); font-variant-numeric: tabular-nums; }
 .nearby span { display: block; color: var(--muted); font-size: 0.9375rem; font-weight: 400; }
 
 /* The cost of starting, as a line you can move. */
-.filter { margin: 2.75rem 0; }
-.filter svg { display: block; width: 100%; height: auto; overflow: visible; }
+:is(.filter, .split) { margin: 2.75rem 0; }
+:is(.filter, .split) svg { display: block; width: 100%; height: auto; overflow: visible; }
 .idea { color: var(--muted); opacity: 0.4; transition: opacity 0.2s, color 0.2s; }
 .idea.started { color: var(--text); opacity: 1; }
 .filter .cost { stroke: var(--accent); stroke-width: 1.5; }
-.filter label { display: grid; grid-template-columns: auto minmax(0, 1fr) 8.5em; align-items: center; gap: 1rem; margin-top: 1.25rem; }
-.filter label, .filter figcaption { font-size: 0.9375rem; line-height: 1.5; }
-.filter input { width: 100%; margin: 0; accent-color: var(--accent); }
-.filter output { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
-.filter figcaption { margin-top: 0.75rem; color: var(--muted); }
+:is(.filter, .split) label { display: grid; grid-template-columns: auto minmax(0, 1fr) 8.5em; align-items: center; gap: 1rem; margin-top: 1.25rem; }
+:is(.filter, .split) :is(label, figcaption) { font-size: 0.9375rem; line-height: 1.5; }
+:is(.filter, .split) input { width: 100%; margin: 0; accent-color: var(--accent); }
+:is(.filter, .split) output { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+:is(.filter, .split) figcaption { margin-top: 0.75rem; color: var(--muted); }
+
+/* One amount of focus, shared by every open window. */
+.window { color: var(--muted); }
+.share { stroke: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .window { transition: opacity 0.2s; }
+  .share { transition: stroke-dashoffset 0.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
+}
 
 .prose pre { overflow-x: auto; padding: 1rem 1.25rem; background: var(--wash); font-size: 0.875rem; line-height: 1.6; }
 .prose code { font-size: 0.9em; }
@@ -144,8 +152,8 @@ article.row:has(.portrait) { align-items: start; }
   .site-header, .site-footer { grid-template-columns: auto auto; justify-content: space-between; }
   .sections, .side:empty { display: none; }
   .back { margin-bottom: 1.25rem; }
-  .filter label { grid-template-columns: 1fr auto; gap: 0.25rem 1rem; }
-  .filter input { grid-row: 2; grid-column: 1 / -1; }
+  :is(.filter, .split) label { grid-template-columns: 1fr auto; gap: 0.25rem 1rem; }
+  :is(.filter, .split) input { grid-row: 2; grid-column: 1 / -1; }
   .meta, .latest .side { display: flex; gap: 1.25rem; }
   .portrait { margin-bottom: 1rem; }
   .after { row-gap: 2.5rem; }
