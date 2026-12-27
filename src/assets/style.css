@@ -90,7 +90,6 @@ time { color: var(--muted); }
 .prose img { max-width: 100%; height: auto; }
 
 .comments { margin-top: 4rem; }
-.comments-note { color: var(--muted); font: 1rem/1.5 var(--sans); }
 
 .back { margin-top: 3rem; }
 .site-footer { margin-top: 4rem; padding: 1.25rem 0 2.5rem; color: var(--muted); }
