@@ -1,0 +1,21 @@
+---
+layout: base.njk
+---
+<div class="intro">
+  <h1>{{ site.tagline }}</h1>
+  <p>Hey, I’m Taye. I build software, these days at a B2B SaaS startup.
+  I write about what actually happens when a team tries to ride the AI wave:
+  what works, what breaks, and who ends up owning the code.</p>
+</div>
+<section aria-labelledby="posts-heading">
+  <h2 id="posts-heading" class="list-heading">Posts</h2>
+  <ul class="post-list">
+    {%- for post in collections.posts | reverse %}
+    <li>
+      <a class="post-link" href="{{ post.url }}">{{ post.data.title }}</a>
+      <p>{{ post.data.subtitle }}</p>
+      <time datetime="{{ post.date | isoDate }}">{{ post.date | longDate }}</time>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
