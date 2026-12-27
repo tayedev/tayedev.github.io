@@ -1,0 +1,4 @@
+{
+  "origins": ["https://tayedev.github.io"],
+  "originsRegex": ["^http://localhost:4000$"]
+}

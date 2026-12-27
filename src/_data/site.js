@@ -6,4 +6,10 @@ export default {
   url: "https://tayedev.github.io",
   lang: "en",
   author: "Taye",
+  comments: {
+    repo: "tayedev/tayedev.github.io",
+    repoId: "R_kgDOWjqC9Q",
+    category: "Announcements",
+    categoryId: "DIC_kwDOWjqC9c4DOgB1",
+  },
 };

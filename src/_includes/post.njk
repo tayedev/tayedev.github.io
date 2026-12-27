@@ -11,4 +11,25 @@ layout: base.njk
 {{ content | safe }}
   </div>
 </article>
+{%- if site.comments.categoryId %}
+<section class="comments" aria-labelledby="comments-heading">
+  <h2 id="comments-heading">Comments</h2>
+  <p class="comments-note">Comments live in <a href="https://github.com/{{ site.comments.repo }}/discussions">GitHub Discussions</a>, so you need a GitHub account to post one.</p>
+  <script src="https://giscus.app/client.js"
+    data-repo="{{ site.comments.repo }}"
+    data-repo-id="{{ site.comments.repoId }}"
+    data-category="{{ site.comments.category }}"
+    data-category-id="{{ site.comments.categoryId }}"
+    data-mapping="pathname"
+    data-strict="1"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="top"
+    data-theme="preferred_color_scheme"
+    data-lang="en"
+    data-loading="lazy"
+    crossorigin="anonymous"
+    async></script>
+</section>
+{%- endif %}
 <p class="back"><a href="/">All posts</a></p>
