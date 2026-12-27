@@ -80,6 +80,8 @@ nav a:hover { color: var(--accent); }
 .more { margin: 0; }
 
 .earlier { margin-top: 5rem; }
+.topic { margin-top: 1.75rem; scroll-margin-top: 2rem; }
+.topic h2::first-letter { text-transform: uppercase; }
 .post-list { margin: 0; padding: 0; list-style: none; }
 .post-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1.5rem; align-items: baseline; padding-bottom: 1.5rem; text-decoration: none; }
 .post-title { font-weight: 500; }
@@ -90,6 +92,8 @@ time { color: var(--muted); font-variant-numeric: tabular-nums; }
 .title + .prose { margin-top: 2rem; }
 .meta { margin: 0; }
 .meta > * { display: block; }
+.topics { margin: 0.5rem 0 0; }
+.topics a { text-decoration: none; }
 .sections { display: grid; gap: 0.5rem; margin-top: 2rem; }
 .sections a { line-height: 1.4; }
 .sections a[aria-current] { color: var(--text); }

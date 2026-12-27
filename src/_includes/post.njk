@@ -5,6 +5,12 @@ layout: base.njk
   <div class="side">
     <a class="back" href="/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M7 3.5 2.5 8 7 12.5M2.5 8h11"/></svg>All posts</a>
     <p class="meta"><time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time> <span>{{ content | readingTime }} min read</span></p>
+    {%- set topics = tags | topicsOf %}
+    {%- if topics.length %}
+    <p class="topics">
+      {%- for topic in topics %}<a href="/topics/#{{ topic }}">{{ topic | topicName }}</a>{% if not loop.last %}, {% endif %}{% endfor -%}
+    </p>
+    {%- endif %}
     {%- set sections = content | sections %}
     {%- if sections.length > 1 %}
     <nav class="sections" aria-label="In this post">

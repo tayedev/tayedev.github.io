@@ -17,6 +17,16 @@ export default function (eleventyConfig) {
     api.getFilteredByGlob("src/posts/*.md"),
   );
 
+  // `ai` is on every post, so it says nothing to a reader. It stays in the metadata only.
+  const topicsOf = (tags = []) => tags.filter((tag) => tag !== "ai").sort();
+  eleventyConfig.addFilter("topicsOf", topicsOf);
+  eleventyConfig.addFilter("topicName", (tag) => tag.replaceAll("-", " "));
+  eleventyConfig.addCollection("topics", (api) => {
+    const posts = api.getFilteredByGlob("src/posts/*.md").reverse();
+    const tags = topicsOf([...new Set(posts.flatMap((post) => post.data.tags ?? []))]);
+    return tags.map((tag) => ({ tag, posts: posts.filter((post) => post.data.tags?.includes(tag)) }));
+  });
+
   eleventyConfig.addFilter("isoDate", (date) => date.toISOString().slice(0, 10));
   eleventyConfig.addFilter("longDate", (date) =>
     date.toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" }),

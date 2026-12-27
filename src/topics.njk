@@ -1,0 +1,26 @@
+---
+layout: base.njk
+permalink: /topics/
+title: Topics
+description: Every post on Loose Ends, grouped by what it is about.
+---
+<div class="row">
+  <p class="side"></p>
+  <h1 class="title">Topics</h1>
+</div>
+{%- for topic in collections.topics %}
+<section class="row topic" id="{{ topic.tag }}">
+  <h2 class="side">{{ topic.tag | topicName }}</h2>
+  <ul class="post-list">
+    {%- for post in topic.posts %}
+    <li>
+      <a href="{{ post.url }}">
+        <span class="post-title">{{ post.data.title }}</span>
+        <time datetime="{{ post.date | isoDate }}">{{ post.date | longDate }}</time>
+        <span class="post-subtitle">{{ post.data.subtitle }}</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endfor %}
