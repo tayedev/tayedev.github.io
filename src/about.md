@@ -5,7 +5,7 @@ permalink: /about/
 layout: page.njk
 portrait: /assets/taye.webp
 ---
-Hey, I'm Taye. I used to be a software engineer. Now I'm a builder at a B2B SaaS startup, and I live in San Francisco.
+Hey, I'm Taye. I'm a builder at a B2B SaaS startup, and I live in San Francisco. I used to be a software engineer.
 
 I write about what actually happens when a team tries to ride the AI wave: what works, what breaks, and who ends up owning the code. Most of these notes are about things I haven't tied up yet, which is where the name comes from.
 
