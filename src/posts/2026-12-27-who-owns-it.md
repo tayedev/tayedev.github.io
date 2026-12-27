@@ -59,7 +59,7 @@ Those are the company's own numbers, and only the easy changes got to skip. Stil
 
 Then I looked at what they'd settled first. Changes to areas like authentication, data, security, and infrastructure always went to a person. They'd also decided, before they started, what would make them call the whole thing off. Intercom, which does something similar, [spelled out one more thing](https://intercom.com/blog/ai-is-approving-our-pull-requests-heres-how-we-made-it-safe): the engineer who ships a change is expected to watch it go live and be ready to roll it back.
 
-A lot of the reviewing went away. The deciding didn't. Somebody still had to say what was too risky to skip.
+A lot of the reviewing went away, but somebody still had to say what was too risky to skip.
 
 ## Who judges the impact?
 
@@ -77,9 +77,9 @@ That was my bet when I turned on auto-approve. For your own pull request, it wor
 
 I also know how I behave. I'm very picky about what goes into my own repo. I feel responsible for it in a way I can't fully explain. But when I'm working in a repo I don't know well, I'll write the change with AI and merge it without much thought.
 
-Same person both times. So I don't think being careful comes with a job title. It comes from knowing the problem will come back to you.
+I'm the same person both times. I think what makes me careful is knowing the problem will come back to me.
 
-And if you don't say who that is, it doesn't turn into everyone. In the 1970s, Jo Freeman wrote that [there's no such thing as a group without structure](https://www.crmvet.org/comm/freemant.htm). The only choice you get is whether the structure is out in the open. I think repos work the same way. If you don't name an owner, you still have one. You just can't see who it is.
+And if nobody says who it comes back to, it doesn't turn into everyone. In the 1970s, Jo Freeman wrote that [there's no such thing as a group without structure](https://www.crmvet.org/comm/freemant.htm). The only choice you get is whether the structure is out in the open. I think repos work the same way. If you don't name an owner, you still have one. You just can't see who it is.
 
 There's a trace of this in the Harvard data too. In 83% of code reviews, the reviewer had already worked in that code. If reviews were handed out at random, it would be 17%.
 
@@ -126,7 +126,7 @@ I [wrote before](https://tayedev.github.io/posts/start-cost/) that everything we
 
 The people who have known the code the longest leave. Or so many people work in it that nobody knows it that well anymore. The decisions they made are still around, but only in documents and AI prompts, and not in anyone's head. Once the people we used to call owners are gone, who's responsible for the code? Who's responsible for the product that runs on it?
 
-It's not that I don't trust the people. The ones I work with care about what they build. They'll probably build it better, too, because AI lets them work with a lot more context than one person can hold. But the AI isn't going to be responsible for any of it.
+I trust the people. The ones I work with care about what they build. They'll probably build it better, too, because AI lets them work with a lot more context than one person can hold. But the AI isn't going to be responsible for any of it.
 
 I don't know if the next owner has to be an engineer, either. I found companies merging without review. I didn't find anything on what happens when the person behind the pull request has never worked as one.
 
