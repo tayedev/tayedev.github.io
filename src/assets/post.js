@@ -70,3 +70,21 @@ for (const figure of document.querySelectorAll(".split")) {
   figure.querySelector("svg").after(label);
   update();
 }
+
+// Keep each word's note inside the window, and let Escape close it.
+for (const term of document.querySelectorAll("dfn")) {
+  const place = () => {
+    const edge = 20;
+    const room = document.documentElement.clientWidth - edge - term.lastElementChild.offsetWidth;
+    const left = term.getBoundingClientRect().left;
+    term.style.setProperty("--shift", `${Math.max(edge, Math.min(left, room)) - left}px`);
+  };
+  for (const event of ["pointerenter", "focus"]) term.addEventListener(event, place);
+  for (const event of ["pointerleave", "blur"]) {
+    term.addEventListener(event, () => term.classList.remove("closed"));
+  }
+}
+addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  for (const term of document.querySelectorAll("dfn:is(:hover, :focus)")) term.classList.add("closed");
+});

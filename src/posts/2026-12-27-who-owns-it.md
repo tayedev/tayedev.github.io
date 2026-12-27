@@ -3,6 +3,19 @@ title: "Do We Still Need an Owner?"
 subtitle: "I ended up as the owner, and I was the bottleneck. Someone still has to be responsible"
 description: "When everyone builds with AI coding agents, the code owner turns into the bottleneck. I turned on auto-approve, then had to ask what an owner is for."
 tags: [ai, code-review, ownership, teamwork]
+sources:
+  - title: "Artificial Intelligence in the Firm: Bottlenecks in Software Production"
+    by: "Fiona Chen and James Stratton, 2026"
+    url: "https://fion.ac/jellyfish.pdf"
+  - title: "58% of PRs in Our Largest Monorepo Merge Without Human Review"
+    by: "Vercel, 2026 (archived copy)"
+    url: "https://web.archive.org/web/20260407105633/https://vercel.com/blog/58-percent-of-prs-in-our-largest-monorepo-merge-without-human-review"
+  - title: "AI Is Approving Our Pull Requests: Here’s How We Made It Safe"
+    by: "Intercom, 2026"
+    url: "https://intercom.com/blog/ai-is-approving-our-pull-requests-heres-how-we-made-it-safe"
+  - title: "The Tyranny of Structurelessness"
+    by: "Jo Freeman, 1972"
+    url: "https://www.crmvet.org/comm/freemant.htm"
 ---
 
 I ended up as the owner of a repo at work. It was my team's repo, I'd worked in it the longest, and the people I built it with had moved on. I was also the bottleneck.

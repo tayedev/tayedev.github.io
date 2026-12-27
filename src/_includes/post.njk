@@ -24,8 +24,18 @@ layout: base.njk
     <h1 class="title">{{ title }}</h1>
     <p class="subtitle">{{ subtitle }}</p>
     <div class="prose">
-{{ content | safe }}
+{{ content | explainTerms(glossary) | safe }}
     </div>
+    {%- if sources %}
+    <section class="sources" aria-labelledby="sources">
+      <h2 id="sources">Sources</h2>
+      <ul>
+        {%- for source in sources %}
+        <li><a href="{{ source.url }}">{{ source.title }}</a> <span>{{ source.by }}</span></li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
   </div>
 </article>
 <div class="thread">{% include "loose-end.njk" %}</div>

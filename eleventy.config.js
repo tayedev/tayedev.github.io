@@ -41,6 +41,36 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("opening", (html) =>
     html.split("<h2")[0].split("</p>").slice(0, 6).join("</p>").trim(),
   );
+  // Adds a tooltip to the first mention of each glossary word. Links, headings, figures, and code are left alone.
+  eleventyConfig.addFilter("explainTerms", (html, glossary) => {
+    const left = new Set(glossary);
+    const skipped = /^(?:a|h[1-6]|figure|pre|code)$/;
+    let depth = 0;
+    let count = 0;
+    return html.replace(/<(\/?)([a-z][a-z0-9]*)\b[^>]*>|[^<]+/gi, (part, slash, tag) => {
+      if (tag) {
+        if (skipped.test(tag.toLowerCase())) depth += slash ? -1 : 1;
+        return part;
+      }
+      if (depth) return part;
+      const found = [];
+      for (const term of left) {
+        const hit = term.match.exec(part);
+        if (hit) found.push({ term, start: hit.index, end: hit.index + hit[0].length });
+      }
+      found.sort((a, b) => a.start - b.start || b.end - a.end);
+      let out = "";
+      let at = 0;
+      for (const { term, start, end } of found) {
+        if (start < at) continue;
+        const id = `term-${++count}`;
+        out += `${part.slice(at, start)}<dfn tabindex="0" aria-describedby="${id}">${part.slice(start, end)}<span role="tooltip" id="${id}">${term.note}</span></dfn>`;
+        at = end;
+        left.delete(term);
+      }
+      return out + part.slice(at);
+    });
+  });
   eleventyConfig.addFilter("absolute", (path) => new URL(path, site.url).href);
 
   // Tells search engines who wrote what, and when. Posts can set `updated` after a real edit.
