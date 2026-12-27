@@ -109,12 +109,16 @@ Nothing in that says the owner has to be an engineer. You can ask AI your way th
 
 ## What I haven't tied up
 
-I [wrote before](https://tayedev.github.io/posts/start-cost/) that everything we start needs someone to own it. I still think so, but I'm less sure who that can be. Can a person who has never worked as an engineer carry the responsibility for how the whole thing is built? I looked for an answer and couldn't find one. I found companies merging without review. I didn't find anything on what happens when the person behind the pull request isn't an engineer.
+I [wrote before](https://tayedev.github.io/posts/start-cost/) that everything we start needs someone to own it. Here's the part I keep thinking about.
 
-And I don't know what happens when everyone builds only with AI and nobody writes code by hand. Maybe that's a completely new world, and this post is going to age fast. Maybe we just got a lot of very good workers all at once.
+The people who have known the code the longest leave. Or so many people work in it that nobody knows it that well anymore. The decisions they made are still around, but only in documents and AI prompts, and not in anyone's head. Once the people we used to call owners are gone, who's responsible for the code? Who's responsible for the product that runs on it?
 
-From where I'm standing, it looks more like the workers. And if that's what it is, someone has to be responsible, the same as before.
+It's not that I don't trust the people. The ones I work with care about what they build. They'll probably build it better, too, because AI lets them work with a lot more context than one person can hold. But the AI isn't going to be responsible for any of it.
 
-So, do we still need an owner? The one everybody waits for, probably not. The one who has to deal with it when it breaks, I can't find a way around.
+I don't know if the next owner has to be an engineer, either. I found companies merging without review. I didn't find anything on what happens when the person behind the pull request has never worked as one.
+
+Maybe this is a completely new world, and this post is going to age fast. Maybe we just got a lot of very good workers all at once. I lean toward the workers, and that would mean someone has to be responsible, the same as before. But I started all this wondering if I was stuck in the past, and I still haven't ruled that out.
+
+For now, I still remember why a lot of this code is the way it is. I don't know what happens when nobody does.
 
 — Taye
